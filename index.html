@@ -11,7 +11,7 @@
   <title>About me | Goutham Ponnada</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
   <link rel="shortcut icon" href="Images/favicon/favicon.ico" />
   <link rel="apple-touch-icon" href="Images/favicon/apple-touch-icon.png" />
   <meta property="og:title" content="About me | Goutham Ponnada">
@@ -30,26 +30,43 @@
   <header>
     <ul>
       <li>
-        <a href="https://www.linkedin.com/in/saiponnada" rel="noopener" target="_blank">Linkedin</a>
+        <a href="projects.html">Projects</a>
       </li>
       <li>
-        <a href="https://github.com/saiponnada" target="_blank" rel="noopener">Github</a>
+        <a href="https://www.linkedin.com/in/gouthamponnada/" rel="noopener">Linkedin</a>
       </li>
       <li>
-        <a href="https://medium.com/@saiponnada" rel="noopener" target="_blank">Medium</a>
+        <a href="https://github.com/saiponnada" rel="noopener">Github</a>
+      </li>
+      <li>
+        <a href="https://medium.com/@saiponnada" rel="noopener">Medium</a>
       </li>
     </ul>
   </header>
+  <nav class="page-nav" aria-label="On this page">
+    <ul>
+      <li><a href="#about">About me</a></li>
+      <li><a href="#experience">Work Experience</a></li>
+      <li><a href="#talks">Talks</a></li>
+      <li><a href="#education">Education</a></li>
+    </ul>
+  </nav>
   <main>
-    <h1>About me</h1>
-    <p>Hello, I’m Goutham Ponnada, a passionate front-end engineer at eBay working to enhance the accessibility of our websites.</p>
-    <h2>Work Experience</h2>
+    <h1 id="about">About me</h1>
+    <p>Hello, I’m Goutham Ponnada, a passionate full stack front-end engineer at eBay working to enhance the
+      accessibility of our websites. I build tools that make accessibility part of everyday engineering, from automated
+      testing to AI coding assistants.</p>
+    <h2 id="experience">Work Experience</h2>
     <ul>
       <li>
         <h3>eBay Inc</h3>
         <small>Software Engineer [2021 - Present]</small>
         <p>
-          As a front-end engineer I play a critical role in ensuring that our web applications are accessible to all users. I work closely with our design and development teams to educate and implement best practices, triage external audits, lead automation efforts and make necessary improvements to ensure compliance with web content accessibility standards and guidelines.
+          As a front-end engineer I play a critical role in ensuring that our web applications are accessible to all
+          users. I work closely with our design and development teams to educate and implement best practices, triage
+          external audits, lead automation efforts and make necessary improvements to ensure compliance with web content
+          accessibility standards and guidelines. I also contribute accessible components and documentation to
+          eBay’s open-source Evo design system and MIND Patterns.
         </p>
       </li>
       <li>
@@ -63,29 +80,6 @@
           interfaces and simple, intuitive interactions and
           experiences. Carry out quality assurance testing to discover
           errors and optimize usability.
-        </p>
-      </li>
-      <li>
-        <h3>Intel Corporation</h3>
-        <small>Graduate Intern [2014]</small>
-        <p>
-          Worked on development of python based automation
-          tool and .NET class libraries.Involved in
-          development of shell and automation scripts on
-          windows tablets using tools like Auto IT. Improved
-          team productivity by automating power and
-          performance tests on tablets.
-        </p>
-      </li>
-      <li>
-        <h3>Arizona State University</h3>
-        <small>Student Worker [2013 - 2014]</small>
-        <p>
-          Involved in development of web sites using
-          SharePoint, JavaScript frameworks. Implemented Metro
-          UI (responsive design layout) for College of Health
-          Solutions (CHS). Designed and developed android
-          application for CHS.
         </p>
       </li>
       <li>
@@ -103,7 +97,25 @@
         </p>
       </li>
     </ul>
-    <h2>Education</h2>
+    <h2 id="talks">Talks</h2>
+    <ul class="talks">
+      <li>
+        <time class="talk-year" datetime="2026">2026</time>
+        <ul>
+          <li>
+            <h3>Automated Accessibility Testing for Design Systems using AI</h3>
+            <p><a href="http://www.csun.edu/cod/conference" rel="noopener">CSUN Assistive Technology Conference,</a>
+              <a href="https://www.accessibilitycampbay.org/2026talks.php" rel="noopener">Accessibility Camp Bay
+                Area</a></p>
+          </li>
+          <li>
+            <h3>Evo-Web: An A11Y-First Approach to Building UI Components at eBay</h3>
+            <p><a href="http://www.csun.edu/cod/conference" rel="noopener">CSUN Assistive Technology Conference</a></p>
+          </li>
+        </ul>
+      </li>
+    </ul>
+    <h2 id="education">Education</h2>
     <ul>
       <li>
         <h3>Arizona State University</h3>
@@ -111,15 +123,6 @@
         <p>
           Pursued my graduate studies in the field of Computer
           Science at Ira A. Fulton Schools of Engineering.
-        </p>
-        <p>
-          <strong>Course Work:</strong> Cloud Computing,
-          Design and Analysis of Alogorithms,Distributed
-          Software Development, Info Assurance & Security,
-          Information Retrieval Mining and Integration,
-          Database Management, Strategic Technologic Planning,
-          Mobile Computing, Data Mining,Technologies for
-          Online Learning Communities.
         </p>
       </li>
       <li>
@@ -130,15 +133,28 @@
           Computer Science & Information Technology at JB
           Institute of Engineering & Technology.
         </p>
-        <p>
-          <strong>Course Work:</strong> Programming Languages,
-          Software Engineering, Middleware Technologies, Web
-          Technologies, Operating Systems, Computer
-          Architecture.
-        </p>
       </li>
     </ul>
   </main>
+  <script>
+    (function () {
+      var links = document.querySelectorAll('.page-nav a');
+      if (!('IntersectionObserver' in window) || !links.length) return;
+      var map = {};
+      links.forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; });
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          links.forEach(function (a) { a.removeAttribute('aria-current'); });
+          map[entry.target.id].setAttribute('aria-current', 'location');
+        });
+      }, { rootMargin: '0px 0px -70% 0px' });
+      Object.keys(map).forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el) observer.observe(el);
+      });
+    })();
+  </script>
 </body>
 
 </html>
