@@ -97,6 +97,25 @@ li p {
   margin-top: var(--space-xs);
 }
 
+/* Role titles within a company */
+h4 {
+  font-size: var(--size-base);
+  font-weight: 700;
+  line-height: 1.25;
+  margin-top: var(--space-s);
+}
+
+/* Bulleted outcomes (the global reset removes list markers) */
+.highlights {
+  list-style: disc;
+  margin-top: var(--space-xs);
+  padding-inline-start: 1.25rem;
+}
+
+.highlights li + li {
+  margin-top: var(--space-2xs);
+}
+
 main ul > li:first-child > h3 {
   margin-top: 0;
 }
@@ -112,6 +131,26 @@ header ul {
 
 header li {
   padding: var(--space-s);
+}
+
+header a {
+  text-decoration: none;
+}
+
+header a[aria-current="page"] {
+  text-decoration: underline;
+}
+
+header a[href^="https://"]::after,
+header a[href^="http://"]::after {
+  background-color: currentColor;
+  content: "";
+  display: inline-block;
+  height: 0.8em;
+  margin-inline-start: 0.25em;
+  mask: url("../images/external-link.svg") center / contain no-repeat;
+  vertical-align: baseline;
+  width: 0.8em;
 }
 
 @media (min-width: 50em) {
